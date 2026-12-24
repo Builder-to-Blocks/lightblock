@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lightblock/gauge",
+	"version": "1.0.0",
+	"title": "Lightblock Gauge",
+	"category": "widgets",
+	"icon": "performance",
+	"description": "Displays a Lighthouse score gauge for Performance, Accessibility, Best Practices, or SEO.",
+	"example": {
+		"attributes": {
+			"category": "performance",
+			"size": "medium",
+			"showLabel": true
+		}
+	},
+	"attributes": {
+		"category": {
+			"type": "string",
+			"enum": [
+				"performance",
+				"accessibility",
+				"best-practices",
+				"seo"
+			],
+			"default": "performance"
+		},
+		"source": {
+			"type": "string",
+			"enum": [
+				"site",
+				"current"
+			],
+			"default": "site"
+		},
+		"size": {
+			"type": "string",
+			"enum": [
+				"small",
+				"medium",
+				"large"
+			],
+			"default": "medium"
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"left",
+			"center",
+			"right"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "lightblock",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

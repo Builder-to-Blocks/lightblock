@@ -1,0 +1,114 @@
+@use "../shared/tokens";
+
+.wp-block-lightblock-gauge {
+	display: inline-flex;
+	justify-content: center;
+}
+
+.lb-gauge-wrapper {
+	--lb-gauge-size: 72px;
+	--lb-gauge-label-size: 14px;
+	--lb-gauge-label-line-height: 20px;
+	--lb-gauge-color: var(--lb-color-neutral);
+	--lb-gauge-text-color: var(--lb-color-neutral);
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 8px;
+	text-decoration: none;
+	contain: content;
+}
+
+.lb-gauge-wrapper.is-size-small {
+	--lb-gauge-size: 48px;
+	--lb-gauge-label-size: 12px;
+	--lb-gauge-label-line-height: 18px;
+}
+
+.lb-gauge-wrapper.is-size-large {
+	--lb-gauge-size: 96px;
+	--lb-gauge-label-size: 18px;
+	--lb-gauge-label-line-height: 24px;
+}
+
+.lb-gauge-wrapper.is-pass {
+	--lb-gauge-color: var(--lb-color-pass);
+	--lb-gauge-text-color: var(--lb-color-pass-text);
+}
+
+.lb-gauge-wrapper.is-average {
+	--lb-gauge-color: var(--lb-color-average);
+	--lb-gauge-text-color: var(--lb-color-average-text);
+}
+
+.lb-gauge-wrapper.is-fail {
+	--lb-gauge-color: var(--lb-color-fail);
+	--lb-gauge-text-color: var(--lb-color-fail-text);
+}
+
+.lb-gauge-wrapper.is-not-applicable {
+	--lb-gauge-color: var(--lb-color-neutral);
+	--lb-gauge-text-color: var(--lb-text-muted);
+}
+
+.lb-gauge-svg-wrapper {
+	position: relative;
+	width: var(--lb-gauge-size);
+	height: var(--lb-gauge-size);
+}
+
+.lb-gauge {
+	display: block;
+	width: var(--lb-gauge-size);
+	height: var(--lb-gauge-size);
+	stroke-linecap: round;
+	stroke: var(--lb-gauge-color);
+	fill: none;
+}
+
+.lb-gauge-base {
+	fill: var(--lb-gauge-color);
+	opacity: 0.1;
+}
+
+.lb-gauge-arc {
+	fill: none;
+	transform: rotate(-87.9537deg);
+	transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.lb-gauge-arc {
+		animation: lb-load-gauge 1s ease 250ms both;
+	}
+}
+
+@keyframes lb-load-gauge {
+
+	from {
+		stroke-dasharray: 0 352;
+	}
+}
+
+.lb-gauge-percentage {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--lb-gauge-text-color);
+	font-family: var(--lb-font-mono);
+	font-size: calc(var(--lb-gauge-size) * 0.34 + 1.3px);
+	font-weight: 500;
+	line-height: 1;
+}
+
+.lb-gauge-label {
+	margin-top: 10px;
+	color: var(--lb-text);
+	font-size: var(--lb-gauge-label-size);
+	font-weight: 500;
+	line-height: var(--lb-gauge-label-line-height);
+	text-align: center;
+}

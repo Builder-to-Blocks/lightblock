@@ -1,0 +1,229 @@
+@use "../shared/tokens";
+
+.wp-block-lightblock-exp-gauge {
+	display: inline-flex;
+	justify-content: center;
+}
+
+.lb-exp-gauge-wrapper {
+	--lb-exp-color: var(--lb-color-neutral);
+	--lb-exp-text-color: var(--lb-text-muted);
+	--lb-color-highlight: var(--lb-exp-color);
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	font-family: var(--lb-font-mono);
+	text-align: center;
+}
+
+.lb-exp-gauge-wrapper.is-pass {
+	--lb-exp-color: var(--lb-color-pass);
+	--lb-exp-text-color: var(--lb-color-pass-text);
+}
+
+.lb-exp-gauge-wrapper.is-average {
+	--lb-exp-color: var(--lb-color-average);
+	--lb-exp-text-color: var(--lb-color-average-text);
+}
+
+.lb-exp-gauge-wrapper.is-fail {
+	--lb-exp-color: var(--lb-color-fail);
+	--lb-exp-text-color: var(--lb-color-fail-text);
+}
+
+.lb-exp-gauge-wrapper.is-not-applicable {
+	--lb-exp-color: var(--lb-color-neutral);
+	--lb-exp-text-color: var(--lb-text-muted);
+}
+
+.lb-exp-gauge {
+	display: block;
+	width: 225px;
+	height: 225px;
+	color: var(--lb-exp-color);
+	stroke-width: var(--lb-exp-stroke-width, 4px);
+	stroke-linecap: round;
+	overflow: visible;
+}
+
+:where(.lb-exp-gauge circle) {
+	stroke: currentcolor;
+	r: var(--lb-exp-radius, 32px);
+}
+
+:where(.lb-exp-gauge text) {
+	font-size: calc(var(--lb-exp-radius, 32px) * 0.2);
+}
+
+.lb-exp-gauge.is-highlight {
+	color: var(--lb-color-highlight);
+}
+
+.lb-exp-gauge-faded {
+	opacity: 0.1;
+}
+
+.lb-exp-gauge-inner {
+	color: inherit;
+	cursor: pointer;
+	outline: none;
+}
+
+.lb-exp-gauge-inner:focus-visible .lb-exp-gauge-base {
+	opacity: 0.45;
+	stroke-width: calc(var(--lb-exp-stroke-width, 4px) * 1.4);
+}
+
+.lb-exp-gauge-bg {
+	fill: none;
+	stroke: none;
+}
+
+.lb-exp-gauge-base {
+	fill: currentcolor;
+}
+
+.lb-exp-gauge-arc {
+	fill: none;
+}
+
+.lb-exp-gauge-arc-metric {
+	color: var(--lb-metric-color, var(--lb-color-neutral));
+	stroke-dashoffset: var(--lb-metric-offset, 0);
+	opacity: 0.3;
+}
+
+.lb-exp-gauge-hovertarget {
+	color: currentcolor;
+	opacity: 0.001;
+	stroke-linecap: butt;
+	stroke-width: 24;
+	transform: scale(1.15);
+}
+
+.lb-exp-gauge-miniarc {
+	opacity: 0;
+	stroke-dasharray: 0 calc(var(--lb-exp-circle-meas, 6.2832) * var(--lb-exp-radius, 32px));
+}
+
+.lb-exp-gauge.is-expanded .lb-exp-gauge-miniarc {
+	opacity: 1;
+	stroke-dasharray: var(--lb-metric-array, 0 250);
+}
+
+.lb-exp-gauge.is-expanded .lb-exp-gauge-inner .lb-exp-gauge-arc {
+	opacity: 0;
+}
+
+.lb-exp-gauge-percentage {
+	fill: var(--lb-exp-text-color);
+	text-anchor: middle;
+	dominant-baseline: middle;
+	font-size: calc(var(--lb-exp-radius, 32px) * 0.625);
+	font-weight: 500;
+	opacity: 1;
+}
+
+.lb-exp-gauge.is-highlight .lb-exp-gauge-percentage {
+	opacity: 0;
+}
+
+.lb-exp-gauge-label {
+	fill: var(--lb-text);
+	font-family: var(--lb-font-sans);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.lb-exp-cover {
+	fill: none;
+	opacity: 0.001;
+	pointer-events: none;
+}
+
+.lb-exp-gauge.is-expanded .lb-exp-cover {
+	pointer-events: auto;
+}
+
+.lb-exp-metric {
+	--lb-metric-color: var(--lb-color-neutral);
+	transform: scale(var(--lb-exp-scale-initial, 0.84));
+	opacity: 0;
+	pointer-events: none;
+	outline: none;
+}
+
+.lb-exp-metric.is-pass {
+	--lb-metric-color: var(--lb-color-pass);
+}
+
+.lb-exp-metric.is-average {
+	--lb-metric-color: var(--lb-color-average);
+}
+
+.lb-exp-metric.is-fail {
+	--lb-metric-color: var(--lb-color-fail);
+}
+
+:where(.lb-exp-metric text) {
+	pointer-events: none;
+}
+
+.lb-exp-metric-label {
+	fill: var(--lb-text);
+	font-family: var(--lb-font-sans);
+	font-weight: 500;
+}
+
+.lb-exp-metric-value {
+	fill: currentcolor;
+	font-weight: 700;
+	opacity: 0;
+}
+
+.lb-exp-gauge.is-expanded .lb-exp-metric {
+	transform: scale(1);
+	opacity: 1;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.lb-exp-gauge.is-highlight .lb-exp-metric {
+	opacity: 0.3;
+}
+
+.lb-exp-gauge.is-highlight .lb-exp-metric.is-metric-highlight {
+	opacity: 1;
+	stroke-width: calc(1.5 * var(--lb-exp-stroke-width, 4px));
+}
+
+.lb-exp-gauge.is-highlight .lb-exp-metric.is-metric-highlight .lb-exp-metric-value {
+	opacity: 1;
+}
+
+.lb-exp-metric:focus-visible .lb-exp-metric-label {
+	text-decoration: underline;
+	font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.lb-exp-gauge,
+	.lb-exp-gauge-arc,
+	.lb-exp-gauge-percentage,
+	.lb-exp-metric-value {
+		transition: opacity 0.25s ease, color 0.25s ease;
+	}
+
+	.lb-exp-gauge-miniarc {
+		transition: stroke-dasharray 0.3s ease, opacity 0.2s ease;
+	}
+
+	.lb-exp-metric {
+		transition: transform 0.2s ease-out, opacity 0.25s ease-out, stroke-width 0.12s ease-out;
+	}
+
+	.lb-exp-gauge.is-expanded .lb-exp-metric {
+		transition-delay: calc(var(--lb-metric-index, 0) * 0.04s);
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"name": "lightblock",
+	"version": "1.0.0",
+	"description": "Lightweight, server-rendered Gutenberg blocks for Google PageSpeed Insights and Lighthouse scores and metrics.",
+	"author": "Builder to Blocks",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://buildertoblocks.com/",
+	"main": "build/index.js",
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php --blocks-manifest",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "npm run build && wp-scripts plugin-zip",
+		"start": "wp-scripts start --webpack-copy-php --blocks-manifest",
+		"typecheck": "tsc"
+	},
+	"files": [
+		"build/",
+		"includes/",
+		"src/",
+		"lightblock.php",
+		"uninstall.php",
+		"readme.txt",
+		"README.md",
+		"LICENSE",
+		"package.json",
+		"tsconfig.json",
+		"webpack.config.js"
+	],
+	"dependencies": {
+		"@wordpress/admin-ui": "latest",
+		"@wordpress/api-fetch": "latest",
+		"@wordpress/block-editor": "latest",
+		"@wordpress/blocks": "latest",
+		"@wordpress/components": "latest",
+		"@wordpress/data": "latest",
+		"@wordpress/element": "latest",
+		"@wordpress/i18n": "latest",
+		"@wordpress/icons": "latest",
+		"@wordpress/theme": "latest",
+		"@wordpress/ui": "latest"
+	},
+	"devDependencies": {
+		"@types/react": "latest",
+		"@wordpress/scripts": "^38.0.1",
+		"typescript": "latest"
+	}
+}
